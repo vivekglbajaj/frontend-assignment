@@ -6,7 +6,7 @@
   <title>All work · Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,10 +18,8 @@
       <a class="nav-link" href="#">Shoots</a>
       <a class="nav-link" href="#">Post</a>
       <a class="nav-link" href="#">Deliveries</a>
-
       <p class="nav-label">Clients</p>
       <div id="client-links"></div>
-
       <p class="nav-label">Internal</p>
       <a class="nav-link" href="#">Admin</a>
       <a class="nav-link" href="#">Hiring</a>
@@ -30,29 +28,33 @@
 
   <main class="main">
     <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+      <div>
+        <h1>All work</h1>
+        <p class="subtitle" id="subtitle"></p>
+      </div>
+      <button class="btn" id="theme" type="button" aria-label="Change theme">Theme: auto</button>
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+    <section class="tiles" id="tiles" aria-label="Where to look first"></section>
 
+    <section class="filters" aria-label="Filters">
+      <label>Owner <select id="f-owner"></select></label>
+      <label>Client <select id="f-client"></select></label>
+      <input id="f-q" type="search" placeholder="Search title, ID, brand" aria-label="Search">
+      <button class="btn" id="f-clear" type="button" hidden>Clear filters</button>
+    </section>
+
+    <div id="list" aria-live="polite"></div>
+
+    <footer class="foot">
+      <span>Data view</span>
+      <div class="seg" id="data-state" role="group" aria-label="Data state">
+        <button data-s="normal" type="button">Normal</button>
+        <button data-s="empty" type="button">Empty</button>
+        <button data-s="overloaded" type="button">Overloaded ×5</button>
+      </div>
+    </footer>
+  </main>
   <script type="module" src="app.js"></script>
 </body>
 </html>
